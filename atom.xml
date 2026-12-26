@@ -23,9 +23,7 @@
     <id>https://zbt47.github.io/2026/05/28/a-new-learning-method/</id>
     <link href="https://zbt47.github.io/2026/05/28/a-new-learning-method/"/>
     <published>2026-05-28T07:04:24.000Z</published>
-    <summary>
-      <![CDATA[<h1 id="Markdown基本语法"><a href="#Markdown基本语法" class="headerlink" title="Markdown基本语法"></a>Markdown基本语法</h1><p>本篇博客仅用于本人业余学习自查自用，由于能力有限，内容做了精]]>
-    </summary>
+    <summary>标题、列表、插图……把常用的 Markdown 写法和例子放在一起，忘了就回来翻翻。后面还记了 Obsidian 关系图谱的用法。</summary>
     <title>初步学习Markdown语法以及obsidian使用</title>
     <updated>2026-05-28T07:04:24.000Z</updated>
   </entry>
@@ -41,9 +39,7 @@
     <id>https://zbt47.github.io/2026/05/06/echo-show-5-flash/</id>
     <link href="https://zbt47.github.io/2026/05/06/echo-show-5-flash/"/>
     <published>2026-05-06T12:46:32.000Z</published>
-    <summary>
-      <![CDATA[<h1 id="缘起"><a href="#缘起" class="headerlink" title="缘起"></a>缘起</h1><p>很久之前智能音箱这一概念爆火，在此期间我曾购买过一台亚马逊触屏音箱，音箱十分小巧，质感几乎碾压同期产品。但是我的这台音箱存在一个严重影响使用]]>
-    </summary>
+    <summary>一台卡在注册界面的 Echo Show 5，在家里当了好一阵子摆件。后来翻到一封论坛邮件，终于让它跑起了 LineageOS。</summary>
     <title>记录亚马逊音箱echo-show-5-2nd解锁并刷入Lineage-OS</title>
     <updated>2026-05-06T12:46:32.000Z</updated>
   </entry>
@@ -59,9 +55,7 @@
     <id>https://zbt47.github.io/2025/03/25/first-blog/</id>
     <link href="https://zbt47.github.io/2025/03/25/first-blog/"/>
     <published>2025-03-25T14:10:17.000Z</published>
-    <summary>
-      <![CDATA[<h1 id="从零开始学习Hexo博客搭建（简单部署篇）"><a href="#从零开始学习Hexo博客搭建（简单部署篇）" class="headerlink" title="从零开始学习Hexo博客搭建（简单部署篇）"></a>从零开始学习Hexo博客搭建（简单部署篇）</]]>
-    </summary>
+    <summary>从建仓库到第一次上线，记下我在 Windows 上用 Hexo 搭博客的过程。</summary>
     <title>我的第一篇博客</title>
     <updated>2025-03-25T14:10:17.000Z</updated>
   </entry>

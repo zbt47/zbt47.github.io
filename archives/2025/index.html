@@ -7,29 +7,30 @@
   <title>2025 年 - 有风的季节</title>
   <meta name="description" content="写字、写代码，顺手折腾一点没什么用但让自己开心的东西。记录学习、生活与一些不太有用的折腾。">
   
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F8FAFD">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101418">
+  <meta name="theme-color" id="meta-theme-color" content="#F8FAFD" data-light="#F8FAFD" data-dark="#101418">
   <meta property="og:site_name" content="有风的季节">
   <meta property="og:title" content="有风的季节">
   <meta property="og:description" content="写字、写代码，顺手折腾一点没什么用但让自己开心的东西。记录学习、生活与一些不太有用的折腾。">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://zbt47.github.io/archives/2025/index.html">
+  <meta property="og:url" content="https://zbt47.github.io/archives/2025/">
   <meta property="og:image" content="https://zbt47.github.io/img/icon.png">
   <meta name="twitter:card" content="summary">
   <link rel="alternate" type="application/atom+xml" title="有风的季节" href="/atom.xml">
-  <link rel="canonical" href="https://zbt47.github.io/archives/2025/index.html">
+  <link rel="canonical" href="https://zbt47.github.io/archives/2025/">
   <link rel="icon" href="/img/icon.png">
   <script>
     /* 防闪烁：在 CSS 加载前先定好主题 */
-    (function(){var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js");})();
+    (function(){var t;try{t=localStorage.getItem("theme")}catch{}t=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js");var m=document.getElementById("meta-theme-color");if(m)m.setAttribute("content",t==="dark"?m.dataset.dark:m.dataset.light);})();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"></noscript>
   
 <link rel="stylesheet" href="/css/tokens.css">
 <link rel="stylesheet" href="/css/base.css">
 <link rel="stylesheet" href="/css/components.css">
+<link rel="stylesheet" href="/css/hana.css">
 
 <meta name="generator" content="Hexo 8.1.1"></head>
 
@@ -37,12 +38,12 @@
   <a class="skip-link" href="#main">跳到主内容</a>
   <div class="read-progress" aria-hidden="true"></div>
   <header class="top-bar">
-  <button class="icon-btn menu-toggle" id="menu-toggle" aria-label="菜单">
+  <button class="icon-btn menu-toggle" id="menu-toggle" aria-label="菜单" aria-expanded="false" aria-controls="top-nav">
     <svg viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
   </button>
   <a class="site-title" href="/">有风的季节</a>
   <div class="top-nav-clip">
-    <nav class="top-nav">
+    <nav class="top-nav" id="top-nav">
       <a href="/" class="">首页</a>
       <a href="/archives/" class="active" aria-current="page">归档</a>
       
@@ -54,7 +55,8 @@
       
     </nav>
   </div>
-  <button class="icon-btn" id="search-open" aria-label="搜索">
+  
+<button class="icon-btn" id="search-open" aria-label="搜索" aria-expanded="false" aria-controls="search-overlay">
     <svg viewBox="0 0 24 24"><path d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
   </button>
   <button class="icon-btn" id="theme-toggle" aria-label="切换深浅色">
@@ -69,19 +71,20 @@
   <div class="search-panel" role="dialog" aria-modal="true" aria-label="站内搜索">
     <div class="search-field">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
-      <input type="search" id="search-input" placeholder="搜索文章标题或内容…" autocomplete="off">
+      <input type="search" id="search-input" aria-label="站内搜索" placeholder="搜索文章标题或内容…" autocomplete="off">
       <button class="icon-btn" id="search-close" aria-label="关闭">
         <svg viewBox="0 0 24 24"><path d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg>
       </button>
     </div>
-    <div class="search-results" id="search-results"></div>
+    <span id="hits" role="status" class="visually-quiet"></span><div class="search-results" id="search-results"></div>
   </div>
 </div>
 
   <main id="main" tabindex="-1" class="container">
+  <h1 class="archive-heading">归档</h1>
   
   
-  <h2 class="archive-year">2025</h2>
+  <h2 class="archive-year">2025<small>1 篇</small></h2>
   <ul class="archive-list">
     
     <li>
@@ -125,54 +128,90 @@
 </footer>
 
   
-<div class="crab-pet" id="crab" data-face="normal" title="点我一下试试">
-  <div class="crab-bubble" id="crab-bubble" hidden></div>
-  <svg viewBox="0 0 64 52" width="58" height="47" shape-rendering="crispEdges" aria-label="像素小螃蟹">
-    <g class="crab-body">
-      <rect class="p-claw" x="4"  y="8"  width="8" height="4"/>
-      <rect class="p-claw" x="0"  y="12" width="8" height="8"/>
-      <rect class="p-claw" x="4"  y="20" width="8" height="4"/>
-      <rect class="p-claw" x="52" y="8"  width="8" height="4"/>
-      <rect class="p-claw" x="56" y="12" width="8" height="8"/>
-      <rect class="p-claw" x="52" y="20" width="8" height="4"/>
-      <rect class="p-shell" x="16" y="8"  width="32" height="4"/>
-      <rect class="p-shell" x="12" y="12" width="40" height="20"/>
-      <rect class="p-shell" x="16" y="32" width="32" height="4"/>
-      <rect class="p-leg" x="16" y="36" width="4" height="8"/>
-      <rect class="p-leg" x="26" y="36" width="4" height="8"/>
-      <rect class="p-leg" x="34" y="36" width="4" height="8"/>
-      <rect class="p-leg" x="44" y="36" width="4" height="8"/>
-      <g class="face face-normal">
-        <rect class="p-eye" x="22" y="16" width="4" height="6"/>
-        <rect class="p-eye" x="38" y="16" width="4" height="6"/>
-        <rect class="p-eye" x="28" y="26" width="8" height="3"/>
-      </g>
-      <g class="face face-happy">
-        <rect class="p-eye" x="20" y="18" width="3" height="3"/>
-        <rect class="p-eye" x="23" y="15" width="3" height="3"/>
-        <rect class="p-eye" x="26" y="18" width="3" height="3"/>
-        <rect class="p-eye" x="36" y="18" width="3" height="3"/>
-        <rect class="p-eye" x="39" y="15" width="3" height="3"/>
-        <rect class="p-eye" x="42" y="18" width="3" height="3"/>
-        <rect class="p-eye" x="26" y="26" width="3" height="3"/>
-        <rect class="p-eye" x="29" y="28" width="6" height="3"/>
-        <rect class="p-eye" x="35" y="26" width="3" height="3"/>
-      </g>
-      <g class="face face-wow">
-        <rect class="p-eye" x="21" y="15" width="6" height="8"/>
-        <rect class="p-eye" x="37" y="15" width="6" height="8"/>
-        <rect class="p-eye" x="29" y="25" width="6" height="6"/>
-      </g>
-      <g class="face face-sleepy">
-        <rect class="p-eye" x="20" y="19" width="8" height="3"/>
-        <rect class="p-eye" x="36" y="19" width="8" height="3"/>
-        <rect class="p-eye" x="29" y="27" width="5" height="3"/>
-      </g>
-    </g>
-  </svg>
+<style>
+#crab {--b1-outline:#829fbe;--b1-shine:#eef5fc}
+[data-theme="dark"] #crab {--b1-outline:var(--md-mascot-ink);--b1-shine:#7791ab}
+
+#crab {--b1-ease:cubic-bezier(.22,.68,.24,1);--b1-spring:cubic-bezier(.23,1.42,.38,1)}
+/* 固定点击区域，按压和悬停只改变图形 */
+#crab .mascot-trigger {transform:none;transition:none;touch-action:manipulation}
+#crab .mascot-trigger svg {transform-origin:50% 80%;transition:transform 420ms var(--b1-spring)}
+@media(hover:hover) and (pointer:fine){
+ #crab .mascot-trigger:hover svg {transform:translateY(-1.5px) scale(1.045)}
+}
+#crab .mascot-trigger:active svg {transform:translateY(1px) scale(1.035,.925);transition:transform 100ms ease-out}
+#crab .mascot-float {animation:b1-breathe 5.6s ease-in-out infinite;transform-origin:0 50px}
+@keyframes b1-breathe {
+ 0%,100% {transform:translateY(0) scale(1)}
+ 48% {transform:translateY(-3.2px) scale(1.008,1.014)}
+}
+#crab .b1-pose,#crab .b1-look {transition:transform 480ms var(--b1-ease)}
+#crab[data-mood="curious"] .b1-pose {transform:rotate(-9deg)}
+#crab[data-mood="sleepy"] .b1-pose {transform:translateY(2px)}
+#crab[data-mood="shy"] .b1-look {transform:translateY(2px)}
+#crab[data-mood="happy"] .b1-pose {transform:translateY(-2px);transition-timing-function:var(--b1-spring)}
+#crab[data-mood="surprised"] .b1-pose {transform:translateY(-3px) scale(.985,1.025);transition:transform 330ms var(--b1-spring)}
+/* 探头时身体沉到固定边缘后，眼睛稍晚跟上 */
+#crab[data-mood="peek"] .b1-pose {transform:translateY(31px)}
+#crab[data-mood="peek"] .b1-look {transform:translateY(23px);transition-duration:550ms}
+#crab .b1-edge {opacity:0;transform:scaleX(.76);transition:opacity 180ms ease 120ms,transform 380ms var(--b1-ease)}
+#crab[data-mood="peek"] .b1-edge {opacity:1;transform:scaleX(1);transition-delay:0s}
+#crab .m-face {transition:opacity 145ms ease-in-out,visibility 0s linear 145ms}
+#crab .m-eye {animation:b1-wink 12s ease-in-out infinite}
+@keyframes b1-wink {
+ 0%,27%,29%,67%,69%,71%,73%,100% {transform:scaleY(1)}
+ 27.8%,67.8%,71.8% {transform:scaleY(.09)}
+}
+
+#crab{--b1-lit:#a1bdd7;--b1-deep:#7496ba;--b1-top:#d7e9fa;--b1-base:#bfd7f0;--b1-shadow:#476d98;--b1-glint:0;--b1-talk:#e5effb;--b1-shine:#f7fbff}
+[data-theme=dark] #crab{--b1-lit:#d7e6f6;--b1-deep:#91adcb;--b1-top:#395573;--b1-base:#2d445f;--b1-shadow:#030911;--b1-talk:#273c54;--b1-shine:#7893b3;--md-mascot-rim:#506e90;--md-mascot-ink:#dce9f8}
+#crab .b1-ground{animation:b1-ground 5.6s ease-in-out infinite;transform-origin:0 65px;opacity:.24}
+@keyframes b1-ground{0%,100%{opacity:.24;transform:scaleX(1)}48%{opacity:.14;transform:scaleX(.85)}}
+#crab .b1-shadow{transition:opacity .25s}
+#crab[data-mood=peek] .b1-shadow{opacity:0}
+#crab .b1-body{transform-origin:0 52px;transition:transform 530ms cubic-bezier(.19,1.68,.37,1) 38ms}
+#crab .b1-shell-lag{transition:transform 570ms var(--b1-ease) 55ms}
+#crab[data-mood=curious] .b1-pose{transform:none}
+#crab[data-mood=curious] .b1-look,#crab[data-mood=curious] .b1-shell-lag{transform:rotate(-9deg)}
+#crab .mascot-trigger:active .b1-body{transform:scale(1.018,.957);transition:transform 110ms ease-out}
+#crab .crab-bubble{background:var(--b1-talk);border:0;border-radius:16px;box-shadow:none;transform-origin:calc(100% - 33px) 100%}
+#crab .crab-bubble:after{content:"";position:absolute;right:27px;bottom:-5px;width:12px;height:12px;border-radius:0 0 3px;background:inherit;transform:rotate(45deg)}
+@media(prefers-reduced-motion:reduce){
+ #crab,#crab * {animation:none!important;transition:none!important}
+ #crab .mascot-trigger svg {transform:none!important}
+ #crab.runaway {opacity:0}
+}
+</style>
+<div class="crab-pet" id="crab" data-mood="normal">
+  <div class="crab-bubble" id="crab-bubble" role="status" hidden></div>
+  <button class="mascot-trigger" id="mascot-btn" type="button" aria-label="Hana，点击互动，双击让它先躲起来" title="点我一下试试">
+    <svg viewBox="-68 -68 136 136" width="66" height="66" aria-hidden="true" style="color:var(--md-mascot-ink);fill:currentColor;overflow:visible">
+<defs><path id="b1-shell" d="M-19 -45 A20.4 20.4 0 0 1 19 -45 A20 20 0 0 1 45 -19 A20.4 20.4 0 0 1 45 19 A20 20 0 0 1 19 45 A20.4 20.4 0 0 1 -19 45 A20 20 0 0 1 -45 19 A20.4 20.4 0 0 1 -45 -19 A20 20 0 0 1 -19 -45Z"/>
+<linearGradient id="b1-light" x2="35%" y2="100%"><stop stop-color="var(--b1-shine)"/><stop offset=".62" stop-color="var(--md-mascot-rim)"/></linearGradient>
+<linearGradient id="b1-border" x2="65%" y2="95%"><stop stop-color="var(--b1-lit)"/><stop offset="1" stop-color="var(--b1-deep)"/></linearGradient>
+<linearGradient id="b1-satin" x2="30%" y2="100%"><stop stop-color="var(--b1-top)"/><stop offset=".52" stop-color="var(--md-mascot-fill)"/><stop offset="1" stop-color="var(--b1-base)"/></linearGradient>
+<radialGradient id="b1-haze"><stop stop-color="var(--b1-shadow)"/><stop offset="1" stop-color="var(--b1-shadow)" stop-opacity="0"/></radialGradient>
+<clipPath id="b1-window"><rect x="-100" y="-80" width="200" height="142"/></clipPath></defs>
+<g class="b1-shadow"><ellipse class="b1-ground" cy="65" rx="42" ry="5" fill="url(#b1-haze)"/></g><g class="mascot-float">
+<g clip-path="url(#b1-window)"><g class="b1-pose"><g class="b1-shell-lag"><g class="b1-body">
+<use href="#b1-shell" fill="url(#b1-light)" stroke="url(#b1-border)" stroke-width="3.6" stroke-linejoin="round"/>
+<use href="#b1-shell" transform="translate(-1 -1.6) scale(.908)" fill="url(#b1-satin)"/>
+</g>
+</g><g class="b1-look"><g class="m-face face-normal"><g class="m-eye"><ellipse cx="-21" cy="-3" rx="5" ry="6"/><circle cx="-22.45" cy="-5" r="1.35" fill="var(--b1-shine)" style="opacity:var(--b1-glint)"/></g><g class="m-eye"><ellipse cx="21" cy="-3" rx="5" ry="6"/><circle cx="19.55" cy="-5" r="1.35" fill="var(--b1-shine)" style="opacity:var(--b1-glint)"/></g><path d="M-11.5 10 C-6 17 6 17 11.5 10" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="m-face face-happy"><g fill="var(--md-mascot-blush)" opacity=".65"><ellipse class="" cx="-29" cy="8" rx="8" ry="5"/><ellipse class="" cx="29" cy="8" rx="8" ry="5"/></g><path d="M-28 -5 Q-21 -17 -14 -5 M14 -5 Q21 -17 28 -5" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14 7 Q0 5 14 7 C14 26 -14 26 -14 7"/><path fill="var(--md-mascot-blush)" d="M-7 16 Q0 11 7 16 Q0 22 -7 16"/></g>
+<g class="m-face face-curious"><g ><g class="m-eye"><ellipse cx="-21" cy="-4" rx="5" ry="6"/><circle cx="-22.45" cy="-6" r="1.35" fill="var(--b1-shine)" style="opacity:var(--b1-glint)"/></g><g class="m-eye"><ellipse cx="21" cy="-4" rx="5" ry="6"/><circle cx="19.55" cy="-6" r="1.35" fill="var(--b1-shine)" style="opacity:var(--b1-glint)"/></g><path d="M-30 -15 Q-22 -13 -18 -18 M17 -22 Q23 -26 29 -21" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><ellipse class="" cx="3" cy="18" rx="4.5" ry="5.5"/></g></g>
+<g class="m-face face-sleepy"><path d="M-29 -2 Q-22 4 -14 -2 M14 -2 Q22 4 29 -2" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 20 C-10 10 10 10 10 20Z"/><g class="m-drift"><path d="M59 -38 h10 l-10 11 h10 M76 -54 h12 l-12 14 h12" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<g class="m-face face-shy"><g fill="var(--md-mascot-blush)" opacity=".65"><ellipse class="" cx="-29" cy="8" rx="8" ry="5"/><ellipse class="" cx="29" cy="8" rx="8" ry="5"/></g><g class="m-eye"><ellipse cx="-21" cy="0" rx="5" ry="6"/><circle cx="-22.45" cy="-2" r="1.35" fill="var(--b1-shine)" style="opacity:var(--b1-glint)"/></g><g class="m-eye"><ellipse cx="21" cy="0" rx="5" ry="6"/><circle cx="19.55" cy="-2" r="1.35" fill="var(--b1-shine)" style="opacity:var(--b1-glint)"/></g><path d="M-29 -11 Q-21 -10 -17 -16 M17 -16 Q21 -10 29 -11 M-12 16 Q-6 21 0 16 Q6 21 12 16" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="m-face face-surprised"><g class="m-eye"><ellipse cx="-21" cy="-4" rx="5" ry="6"/><circle cx="-22.45" cy="-6" r="1.35" fill="var(--b1-shine)" style="opacity:var(--b1-glint)"/></g><g class="m-eye"><ellipse cx="21" cy="-4" rx="5" ry="6"/><circle cx="19.55" cy="-6" r="1.35" fill="var(--b1-shine)" style="opacity:var(--b1-glint)"/></g><path d="M-29 -20 Q-25 -27 -18 -25 M18 -25 Q25 -27 29 -20" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><ellipse class="" cx="0" cy="19" rx="7.5" ry="9"/></g>
+<g class="m-face face-thinking"><g class="m-eye"><ellipse cx="-21" cy="-6" rx="5" ry="6"/><circle cx="-22.45" cy="-8" r="1.35" fill="var(--b1-shine)" style="opacity:var(--b1-glint)"/></g><g class="m-eye"><ellipse cx="21" cy="-6" rx="5" ry="6"/><circle cx="19.55" cy="-8" r="1.35" fill="var(--b1-shine)" style="opacity:var(--b1-glint)"/></g><path d="M-26 -15 h12 M16 -22 Q22 -26 28 -20 M-7 16 Q2 13 11 13" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><g class="m-drift" fill="none" stroke="currentColor" stroke-width="3"><circle cx="61" cy="-36" r="4"/><circle cx="73" cy="-51" r="7"/></g></g>
+<g class="m-face face-peek" transform="translate(0 -23)"><g class="m-eye"><ellipse cx="-21" cy="20" rx="5" ry="6"/><circle cx="-22.45" cy="18" r="1.35" fill="var(--b1-shine)" style="opacity:var(--b1-glint)"/></g><g class="m-eye"><ellipse cx="21" cy="20" rx="5" ry="6"/><circle cx="19.55" cy="18" r="1.35" fill="var(--b1-shine)" style="opacity:var(--b1-glint)"/></g><path d="M-29 7 Q-25 1 -18 3 M18 3 Q25 1 29 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+</g></g></g><path class="b1-edge" d="M-74 62 H74" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></g></svg>
+  </button>
 </div>
 
 
   <script src="/js/main.js" defer></script>
+<script defer src="/js/reading.js"></script>
+
 </body>
 </html>
